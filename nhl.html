@@ -1706,7 +1706,8 @@ function mergeFile(file){
       g.aPts = r[5]; g.hPts = r[6]; g.auto = 1; if(HOT) g.ex = r[7] || 0;
     }
   });
-  if(rows.length >= 1000){
+  // the file is a complete season: drop unplayed schedule entries it no longer has (moved or cancelled games, e.g. NFL flex scheduling)
+  if(rows.length >= Math.min(1000, Math.floor(0.9 * (LEAGUE.stdTotal || 1112)))){
     const before = LG.length;
     LG = LG.filter(function(g){ return !(g.src === 'f' && g.aPts == null && !fileIds.has(g.id)); });
     removed = before - LG.length;
